@@ -203,7 +203,9 @@ body::before {
     left: 50%; /* Adjusted for centering */
     width: 0;
     height: 0;
-    background-color: #ffffff;
+    background-image: url('paper.png');
+    background-size: cover, contain;
+    background-position: center;
     border-radius: 5px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     transform: translate(-50%, -50%) scale(0); /* Adjusted for centering and initial scale */
