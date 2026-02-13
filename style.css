@@ -1,0 +1,239 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    /* background: linear-gradient(to right, #ff7e5f, #feb47b); */
+    overflow: hidden; /* Hide overflow for floating hearts */
+    position: relative; /* Needed for pseudo-element positioning */
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('heart.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(8px); /* Adjust blur strength as needed */
+    z-index: -2; /* Ensure it's behind other content */
+}
+
+.card-container {
+    perspective: 1000px;
+}
+
+.card {
+    background: linear-gradient(135deg, #f06292, #ef5350); /* Gradient for the card */
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    padding: 0; /* Changed padding to 0 */
+    text-align: center;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s;
+    width: 450px; /* Increased width for the envelope */
+    height: 350px; /* Increased height for the envelope */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+/* Heart Animation - kept for potential future use or decorative purposes, but won't be triggered by JS currently */
+.heart, .big-heart {
+    position: absolute;
+    background-color: #570dcf;
+    transform: rotate(-45deg);
+    animation: floatUp 6s infinite ease-in-out;
+    opacity: 0;
+    pointer-events: none; /* Allows clicks on elements behind hearts */
+}
+
+.big-heart {
+    filter: blur(5px);
+    z-index: 0;
+}
+
+.heart:before,
+.heart:after,
+.big-heart:before,
+.big-heart:after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #570dcf;
+    border-radius: 50%;
+}
+
+.heart:before, .big-heart:before {
+    top: -50%;
+    left: 0;
+}
+
+.heart:after, .big-heart:after {
+    left: 50%;
+    top: 0;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translate(0, 0) rotate(-45deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x-end), -100vh) rotate(-45deg);
+        opacity: 0;
+    }
+}
+
+/* Confetti effect (basic shapes) - kept for potential future use or decorative purposes, but won't be triggered by JS currently */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: var(--confetti-color);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(var(--rotate)) scale(var(--scale));
+    animation: confettiFall var(--duration) forwards;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes confettiFall {
+    0% {
+        opacity: 1;
+        transform: translate(var(--start-x), var(--start-y)) rotate(0deg) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--end-x), var(--end-y)) rotate(720deg) scale(0);
+    }
+}
+
+.envelope-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.envelope {
+    position: relative;
+    width: 450px; /* Increased width to match card */
+    height: 350px; /* Increased height to match card */
+    background-color: #f7cac9; /* Light pink for envelope body */
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.6s ease-in-out;
+}
+
+.envelope.open {
+    transform: translateY(-50px); /* Lift up when open */
+}
+
+.envelope-body {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f7cac9; /* Light pink for envelope body */
+    border-radius: 10px;
+    z-index: 1;
+}
+
+.front-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%; /* Half the height of the envelope */
+    background-color: #e2a0b1; /* Slightly darker pink for flap */
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    transform-origin: top;
+    transition: transform 0.5s ease-in-out;
+    z-index: 3;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.envelope.open .front-flap {
+    transform: rotateX(180deg);
+    z-index: 0; /* Move behind the letter when open */
+}
+
+.back-flap {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%; /* Covers the body */
+    background-color: #f0c5d0; /* Another shade of pink */
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    z-index: 0; /* Behind the letter and front flap */
+    transform: translateY(50%); /* Start below the visible part */
+}
+
+.envelope.open .back-flap {
+    transform: translateY(0%); /* Moves into place when open */
+    transition: transform 0.5s ease-in-out 0.2s; /* Delayed to appear after front flap opens */
+}
+
+
+.letter {
+    position: fixed; /* Changed from absolute to fixed */
+    top: 50%; /* Adjusted for centering */
+    left: 50%; /* Adjusted for centering */
+    width: 0;
+    height: 0;
+    background-color: #ffffff;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transform: translate(-50%, -50%) scale(0); /* Adjusted for centering and initial scale */
+    transition: transform 0.6s ease-in-out 0.3s, opacity 0.6s ease-in-out 0.3s, width 0.6s ease-in-out 0.3s, height 0.6s ease-in-out 0.3s;
+    opacity: 0;
+    z-index: 2;
+    padding: 15px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Align content to start when expanded */
+    align-items: center;
+    text-align: center;
+    overflow: auto; /* Allow scrolling for content that exceeds letter size */
+}
+
+.envelope.open .letter {
+    width: 90vw; /* Bigger than envelope */
+    height: 90vh; /* Bigger than envelope */
+    max-width: 800px; /* Max width for large screens */
+    max-height: 600px; /* Max height for large screens */
+    transform: translate(-50%, -50%) scale(1); /* Center and scale up */
+    opacity: 1;
+}
+
+.letter-content h2 {
+    color: #e94d6e;
+    margin-bottom: 15px;
+    font-size: 1.8em;
+}
+
+
+
