@@ -216,10 +216,10 @@ body::before {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start; /* Align content to start when expanded */
+    justify-content: center; /* Align content to start when expanded */
     align-items: center;
     text-align: center;
-    overflow: auto; /* Allow scrolling for content that exceeds letter size */
+    /* overflow: auto; Allow scrolling for content that exceeds letter size */
 }
 
 .envelope.open .letter {
@@ -237,5 +237,34 @@ body::before {
     font-size: 1.8em;
 }
 
+.letter-content p {
+    color: rgb(73, 69, 69); /* Make paragraph text white */
+}
 
+.abby-pic {
+    position: absolute;
+    bottom: 50px;
+    left: 50px;
+    width: 150px;
+    transform: rotate(-30deg);
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
 
+.abby-pic.abby-visible {
+    opacity: 1;
+}
+
+.abby2-pic {
+    position: absolute;
+    bottom: 50px;
+    right: 50px;
+    width: 150px;
+    transform: rotate(30deg);
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.abby2-pic.abby-visible {
+    opacity: 1;
+}

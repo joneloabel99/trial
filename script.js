@@ -2,9 +2,18 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     const envelope = document.getElementById('envelope');
+    const abbyPic = document.getElementById('abby-pic');
+    const abby2Pic = document.getElementById('abby2-pic');
 
     envelope.addEventListener('click', () => {
         envelope.classList.toggle('open');
+        if (envelope.classList.contains('open')) {
+            abbyPic.classList.add('abby-visible');
+            abby2Pic.classList.add('abby-visible');
+        } else {
+            abbyPic.classList.remove('abby-visible');
+            abby2Pic.classList.remove('abby-visible');
+        }
     });
 
     // Reintroduce Heart animation logic
